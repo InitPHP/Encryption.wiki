@@ -8,7 +8,7 @@ extensions.
 
 | Requirement | Why |
 | --- | --- |
-| **PHP `^8.1`** | The package uses `readonly`-friendly patterns, `mixed`, `static` return types and `enum`-flavoured `match` expressions. |
+| **PHP `^8.2`** | The package uses `readonly`-friendly patterns, `mixed`, `static` return types and `enum`-flavoured `match` expressions. |
 | **`ext-openssl`** (optional) | Required only if you instantiate the [OpenSSL handler](OpenSSL-Handler). Ships with mainstream PHP distributions. |
 | **`ext-sodium`** (optional) | Required only if you instantiate the [Sodium handler](Sodium-Handler). In PHP core since 7.2. |
 
@@ -92,8 +92,8 @@ scripts:
 ```bash
 composer test         # PHPUnit suite
 composer phpstan      # PHPStan level 8
-composer cs-check     # PSR-12 style check (read-only)
-composer cs-fix       # PSR-12 style fix in place
+composer cs-check     # PER-CS style check (read-only)
+composer cs-fix       # PER-CS style fix in place
 composer qa           # runs cs-check, phpstan and test in sequence
 ```
 

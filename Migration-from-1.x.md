@@ -10,7 +10,7 @@ need a re-encryption plan before you upgrade.
 
 ## TL;DR
 
-1. Bump PHP to **8.1+** everywhere (CI, dev, production).
+1. Bump PHP to **8.2+** everywhere (CI, dev, production).
 2. Add 1.x and 2.x side-by-side temporarily so you can decrypt with 1.x
    and re-encrypt with 2.x. See
    [Re-encryption pattern](#re-encryption-pattern).
@@ -29,10 +29,11 @@ need a re-encryption plan before you upgrade.
 
 | | 1.x | 2.x |
 | --- | --- | --- |
-| PHP | `>=7.4` | `^8.1` |
+| PHP | `>=7.4` | `^8.1` in 2.x; `^8.2` from 3.0.0 |
 
-The 2.x source uses `mixed`, `static` return types, `match`, and
-readonly-friendly patterns that require PHP 8.1.
+The 2.x source uses `mixed`, `static` return types and `match`. The 2.0.0
+release required PHP 8.1; version 3.0.0 requires PHP 8.2 (see the
+[changelog](https://github.com/InitPHP/Encryption/blob/main/CHANGELOG.md)).
 
 ### Ciphertext format
 
@@ -170,7 +171,7 @@ only the latest stable major receives security fixes. Once 2.0 ships,
 
 ## Pre-deploy Checklist
 
-- [ ] CI passes on PHP 8.1+ (drop older PHP from the matrix).
+- [ ] CI passes on PHP 8.2+ (drop older PHP from the matrix).
 - [ ] All `Encrypt::create(...)` calls replaced with `Encrypt::use(...)`.
 - [ ] No code extends `OpenSSL` or `Sodium` directly (extend
       `BaseHandler` instead).

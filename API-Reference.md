@@ -242,7 +242,7 @@ Relevant subset of `composer.json`:
     "name": "initphp/encryption",
     "type": "library",
     "license": "MIT",
-    "require":  { "php": "^8.1" },
+    "require":  { "php": "^8.2" },
     "suggest":  {
         "ext-openssl": "Required by the OpenSSL handler.",
         "ext-sodium":  "Required by the Sodium handler."

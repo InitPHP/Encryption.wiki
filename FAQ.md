@@ -146,9 +146,9 @@ For large files, see "Does the package support streaming encryption?"
 above. And [Recipes #4](Recipes#4-encrypted-file-on-disk) for the
 small-file pattern.
 
-## Why does composer.json say `^8.1`?
+## Why does composer.json say `^8.2`?
 
-`^8.1` means "8.1 or any later 8.x". When 9.0 comes out, this constraint
+`^8.2` means "8.2 or any later 8.x". When 9.0 comes out, this constraint
 prevents the package from auto-installing — intentional, since 9.0 will
 probably have breaking language changes the package needs to verify
 against first. A future 2.x release will widen the constraint.
@@ -171,7 +171,7 @@ The package does not implement any PSR interface — there isn't a PSR for
 symmetric encryption. It does follow:
 
 - **PSR-4** for autoloading (`InitPHP\Encryption\` → `src/`).
-- **PSR-12** for code style (enforced by `composer cs-check` in CI).
+- **PER-CS** for code style (enforced by `composer cs-check` in CI).
 - **PHPStan level 8** on the entire source tree.
 
 ## I have a question that isn't here.

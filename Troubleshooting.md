@@ -6,7 +6,7 @@ each entry tells you what's almost certainly going on and how to confirm.
 For the canonical, full list of every error message, see
 [Error Handling](Error-Handling).
 
-## "The 'openssl' extension is required by the OpenSSL handler."
+## The "openssl" extension is required by the OpenSSL handler.
 
 You constructed `InitPHP\Encryption\OpenSSL` on a PHP build without
 `ext-openssl` loaded.
@@ -20,7 +20,7 @@ php -m | grep -i openssl
 If nothing prints, install it. On Ubuntu/Debian:
 
 ```bash
-sudo apt install php-openssl    # or php8.1-openssl, depending on version
+sudo apt install php-openssl    # or php8.2-openssl, depending on version
 ```
 
 On macOS Homebrew, `php` ships with openssl bundled — if it isn't loaded,
@@ -30,7 +30,7 @@ check `php --ini` to see which `php.ini` is active and confirm `extension
 If you can't add the extension, switch to the [Sodium](Sodium-Handler)
 handler.
 
-## "The 'sodium' extension is required by the Sodium handler."
+## The "sodium" extension is required by the Sodium handler.
 
 Same story for `ext-sodium`. Sodium has been **part of PHP core since
 7.2**, so this is rare on modern installs. Confirm:
@@ -43,7 +43,7 @@ If `sodium` isn't there, your PHP build was compiled `--disable-sodium` or
 the binary distribution stripped it. Reinstall PHP with the extension
 enabled, or switch to OpenSSL.
 
-## "The 'key' option is required and must be a non-empty string."
+## The "key" option is required and must be a non-empty string.
 
 You called `encrypt()` (or `decrypt()`) on a handler that has no `key`
 configured, or `key` is `null`, `''`, or not a string.
@@ -62,7 +62,7 @@ configured, or `key` is `null`, `''`, or not a string.
 - Passing a non-string (e.g. an `int` accidentally cast through `(string)`
   somewhere).
 
-## "Unknown OpenSSL cipher '…'." / "Unknown HMAC hashing algorithm '…'."
+## Unknown OpenSSL cipher "…". / Unknown HMAC hashing algorithm "…".
 
 You passed a `cipher` or `algo` value the PHP build doesn't support.
 
@@ -154,7 +154,7 @@ $arr = $h->decrypt($ct);
 $user = new User($arr['name']);
 ```
 
-## "The 'blocksize' option must be a positive integer."
+## The "blocksize" option must be a positive integer.
 
 Sodium handler. You passed something other than a positive integer for
 `blocksize`.
@@ -213,9 +213,9 @@ real causes:
   is mostly only visible on multi-megabyte payloads; for cookies, the
   difference is in the noise.
 
-## "It worked on 8.1, fails on 8.4 (or vice versa)"
+## "It worked on 8.2, fails on 8.5 (or vice versa)"
 
-Should not happen — the CI matrix runs the suite on 8.1, 8.2, 8.3, 8.4.
+Should not happen — the CI matrix runs the suite on 8.2, 8.3, 8.4 and 8.5.
 If you have a reproducer, please [open an issue](https://github.com/InitPHP/Encryption/issues/new)
 with the PHP version, the ciphertext bytes, and your handler
 construction.

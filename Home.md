@@ -1,7 +1,7 @@
-# InitPHP Encryption — Wiki
+# InitPHP Encryption — Documentation
 
 Welcome to the official documentation for **`initphp/encryption`** — a small,
-opinionated symmetric encryption library for PHP 8.1+ built on `ext-openssl`
+opinionated symmetric encryption library for PHP 8.2+ built on `ext-openssl`
 and `ext-sodium`.
 
 The package wraps PHP's two production-grade cryptographic extensions behind
@@ -112,10 +112,21 @@ and the defaults are correct.
 - **Free key flexibility.** Pass any non-empty string for `key`; the handler
   derives a key of the correct length internally.
 
+## Conventions in This Documentation
+
+- "Ciphertext" always means the hex string returned by `encrypt()`. The
+  underlying bytes are described as "binary".
+- The 2-byte header on every ciphertext is the *format header*; byte 0 is the
+  *version byte* (`0x02` in this release), byte 1 is the *serializer flag*
+  (`0x00` = JSON, `0x01` = `php_serialize`). See [Ciphertext Format](Ciphertext-Format).
+- "User key" is whatever string you pass in the `key` option. "Derived key" is
+  what the handler feeds to the cryptographic primitive after key derivation
+  (HKDF for OpenSSL, BLAKE2b for Sodium).
+
 ## Package Metadata
 
 - **License**: MIT
-- **Minimum PHP**: 8.1
+- **Minimum PHP**: 8.2
 - **Required extensions** (per handler): `ext-openssl` *or* `ext-sodium`
 - **Packagist**: [`initphp/encryption`](https://packagist.org/packages/initphp/encryption)
 - **Source**: [github.com/InitPHP/Encryption](https://github.com/InitPHP/Encryption)
@@ -124,6 +135,6 @@ and the defaults are correct.
 - **Security**: [`SECURITY.md`](https://github.com/InitPHP/.github/blob/main/SECURITY.md) —
   please **do not** open a public issue for vulnerabilities.
 
-If something in this wiki is unclear, wrong, or out of date,
+If something in this documentation is unclear, wrong, or out of date,
 [open an issue](https://github.com/InitPHP/Encryption/issues/new) — doc
 fixes are merged eagerly.
